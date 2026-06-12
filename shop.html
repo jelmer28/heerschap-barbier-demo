@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Webshop — Heerschap Barbier Joure | Verzorging voor heren</title>
+<meta name="description" content="De webshop van Heerschap Barbier in Joure. Pomades, baardverzorging, scheren, tonics en meer — de producten die wij dagelijks in de stoel gebruiken, nu ook voor thuis.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0c0a09;--charcoal:#1a1614;--charcoal-2:#221d1a;--bone:#f2ece0;--bone-dim:#c9c0b2;
+  --brass:#b08d49;--brass-bright:#c9a55e;--line:rgba(176,141,73,.22);--green:#5fa86a;
+  --ff-display:"Cormorant Garamond",Georgia,serif;--ff-body:"Inter",-apple-system,system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--ff-body);background:var(--black);color:var(--bone);line-height:1.6;font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.no-scroll{overflow:hidden}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--ff-display);font-weight:500;line-height:1.05;letter-spacing:.01em}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.eyebrow{font-family:var(--ff-body);font-size:.72rem;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:var(--brass)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:var(--ff-body);font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:.74rem;cursor:pointer;transition:.3s;border:1px solid var(--brass)}
+.btn svg{width:15px;height:15px}
+.btn-primary{background:var(--brass);color:var(--black);padding:.85rem 1.6rem}
+.btn-primary:hover{background:var(--brass-bright);box-shadow:0 8px 26px rgba(176,141,73,.28)}
+.btn-ghost{background:transparent;color:var(--bone);padding:.85rem 1.6rem}
+.btn-ghost:hover{background:rgba(176,141,73,.12);border-color:var(--brass-bright)}
+
+.topnotice{background:var(--charcoal);border-bottom:1px solid var(--line);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bone-dim);text-align:center;padding:.5rem 1rem}
+.topnotice b{color:var(--brass);font-weight:500}
+
+/* HEADER (same as homepage) */
+header{position:sticky;top:0;z-index:90;transition:background .4s,box-shadow .4s;background:rgba(12,10,9,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0;gap:1rem}
+.brand{display:flex;align-items:center;gap:.75rem;flex:none}
+.brand img{height:46px;width:auto;display:block}
+.brand .name{line-height:1}
+.brand .name .t{font-family:var(--ff-display);font-size:1.28rem;font-weight:600;letter-spacing:.02em}
+.brand .name .s{font-size:.58rem;letter-spacing:.32em;text-transform:uppercase;color:var(--brass);display:block;margin-top:2px}
+.navlinks{display:flex;align-items:center;gap:1.5rem;list-style:none}
+.navlinks a{font-size:.8rem;letter-spacing:.07em;color:var(--bone-dim);transition:color .25s;position:relative}
+.navlinks a:hover{color:var(--bone)}
+.nav-right{display:flex;align-items:center;gap:1rem;flex:none}
+.cart-btn{position:relative;display:inline-flex;align-items:center;gap:.5rem;background:none;border:1px solid var(--line);color:var(--bone);padding:.6rem .9rem;cursor:pointer;transition:.3s;font-size:.78rem;letter-spacing:.06em}
+.cart-btn:hover{border-color:var(--brass)}
+.cart-btn svg{width:18px;height:18px;color:var(--brass)}
+.cart-count{font-variant-numeric:tabular-nums}
+.nav-book{padding:.65rem 1.2rem}
+.burger{display:none;background:none;border:0;cursor:pointer;flex-direction:column;gap:5px;flex:none}
+.burger span{width:26px;height:2px;background:var(--bone);transition:.3s}
+
+/* HERO (compact) */
+.shop-hero{position:relative;height:40vh;min-height:300px;display:flex;align-items:center;overflow:hidden}
+.shop-hero .bg{position:absolute;inset:0;z-index:0}
+.shop-hero .bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:grayscale(1) contrast(1.02)}
+.shop-hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,9,.6),rgba(12,10,9,.82));z-index:2}
+.shop-hero .inner{position:relative;z-index:3}
+.shop-hero h1{font-size:clamp(2.4rem,6vw,4.4rem)}
+.shop-hero p{color:var(--bone-dim);font-size:1.05rem;max-width:34rem;margin-top:.8rem}
+
+/* TOOLBAR: search + filters */
+.toolbar{position:sticky;top:62px;z-index:50;background:rgba(12,10,9,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:1rem 0}
+.toolbar-inner{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.search{position:relative;flex:1;min-width:220px}
+.search svg{position:absolute;left:1rem;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--brass);pointer-events:none}
+.search input{width:100%;background:var(--charcoal);border:1px solid var(--line);color:var(--bone);font-family:var(--ff-body);font-size:.95rem;padding:.85rem 1rem .85rem 2.8rem;outline:none;transition:.3s}
+.search input::placeholder{color:#7a7065}
+.search input:focus{border-color:var(--brass)}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap}
+.filter{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--bone-dim);padding:.6rem 1.1rem;border:1px solid var(--line);cursor:pointer;transition:.25s;background:none;white-space:nowrap}
+.filter.active,.filter:hover{color:var(--black);background:var(--brass);border-color:var(--brass)}
+.filter-toggle{display:none}
+
+/* GRID */
+.shop-main{padding:3rem 0 6rem}
+.result-info{color:var(--bone-dim);font-size:.84rem;letter-spacing:.04em;margin-bottom:1.4rem}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.card{border:1px solid var(--line);background:var(--charcoal-2);display:flex;flex-direction:column;transition:.35s;overflow:hidden}
+.card:hover{border-color:var(--brass);transform:translateY(-4px)}
+.card .img{aspect-ratio:1/1;background:#f5f2ec;display:grid;place-items:center;overflow:hidden}
+.card .img img{width:100%;height:100%;object-fit:contain;padding:16px}
+.card .body{padding:1.1rem 1.1rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.card .cat{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.card h3{font-size:1.16rem;margin:.3rem 0 .35rem;font-weight:600;line-height:1.15}
+.card .desc{color:var(--bone-dim);font-size:.82rem;flex:1}
+.card .pricerow{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:1rem}
+.card .price{font-family:var(--ff-display);font-size:1.4rem;color:var(--brass-bright);font-variant-numeric:tabular-nums}
+.add-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:var(--brass);color:var(--black);border:1px solid var(--brass);padding:.7rem 1rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;cursor:pointer;transition:.3s;white-space:nowrap}
+.add-btn:hover{background:var(--brass-bright)}
+.add-btn svg{width:14px;height:14px}
+.add-btn.added{background:var(--green);border-color:var(--green);color:#fff}
+.no-results{text-align:center;color:var(--bone-dim);padding:4rem 1rem;font-family:var(--ff-display);font-size:1.5rem}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:2rem;transform:translateX(-50%) translateY(20px);background:var(--green);color:#fff;padding:.85rem 1.4rem;border-radius:4px;font-size:.84rem;letter-spacing:.04em;z-index:200;opacity:0;pointer-events:none;transition:.35s;display:flex;align-items:center;gap:.5rem}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast svg{width:16px;height:16px}
+
+/* CART slide-out */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:120;opacity:0;pointer-events:none;transition:.35s}
+.overlay.show{opacity:1;pointer-events:auto}
+.cart{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--charcoal);border-left:1px solid var(--line);z-index:130;transform:translateX(100%);transition:transform .4s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column}
+.cart.open{transform:translateX(0)}
+.cart-head{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 1.5rem;border-bottom:1px solid var(--line)}
+.cart-head h2{font-size:1.6rem}
+.cart-close{background:none;border:0;color:var(--bone);font-size:1.8rem;cursor:pointer;line-height:1}
+.cart-items{flex:1;overflow-y:auto;padding:1rem 1.5rem}
+.cart-empty{text-align:center;color:var(--bone-dim);padding:3rem 1rem;font-family:var(--ff-display);font-size:1.3rem}
+.citem{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.citem .thumb{width:64px;height:64px;flex:none;background:#f5f2ec;border:1px solid var(--line)}
+.citem .thumb img{width:100%;height:100%;object-fit:contain;padding:6px}
+.citem .info{flex:1;min-width:0}
+.citem .nm{font-size:.9rem;font-weight:500;line-height:1.2}
+.citem .pr{color:var(--brass-bright);font-family:var(--ff-display);font-size:1.1rem;margin-top:.2rem}
+.citem .controls{display:flex;align-items:center;gap:.5rem;margin-top:.5rem}
+.qty-btn{width:30px;height:30px;border:1px solid var(--line);background:none;color:var(--bone);font-size:1.1rem;cursor:pointer;display:grid;place-items:center;transition:.25s;line-height:1}
+.qty-btn:hover{border-color:var(--brass);color:var(--brass)}
+.qty-num{min-width:28px;text-align:center;font-variant-numeric:tabular-nums}
+.remove{margin-left:auto;background:none;border:0;color:#8a7d6a;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:.25s}
+.remove:hover{color:#c06a5a}
+.cart-foot{border-top:1px solid var(--line);padding:1.4rem 1.5rem}
+.cart-row{display:flex;justify-content:space-between;margin-bottom:.5rem;font-size:.9rem;color:var(--bone-dim)}
+.cart-row.total{font-size:1.1rem;color:var(--bone);font-weight:500;padding-top:.6rem;border-top:1px solid var(--line);margin-top:.6rem}
+.cart-row.total .v{font-family:var(--ff-display);font-size:1.5rem;color:var(--brass-bright)}
+.checkout{width:100%;margin-top:1rem;padding:1.05rem;font-size:.78rem}
+.cart-note{font-size:.72rem;color:#8a7d6a;text-align:center;margin-top:.8rem;font-style:italic}
+
+/* floating cart (mobile) */
+.fab{position:fixed;right:1.1rem;bottom:1.1rem;z-index:90;width:60px;height:60px;border-radius:50%;background:var(--brass);color:var(--black);border:0;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .25s}
+.fab svg{width:24px;height:24px}
+.fab.bump{animation:bump .4s}
+@keyframes bump{0%,100%{transform:scale(1)}40%{transform:scale(1.18)}}
+.fab .fab-count{position:absolute;top:-4px;right:-4px;background:var(--black);color:var(--brass-bright);border:1px solid var(--brass);border-radius:50%;min-width:22px;height:22px;font-size:.72rem;display:grid;place-items:center;font-weight:600;padding:0 4px}
+
+/* FOOTER (same as homepage) */
+footer{background:var(--black);padding:4.5rem 0 2rem;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1.2fr;gap:2.4rem}
+.foot-brand img{height:74px;width:auto;margin-bottom:1rem}
+.foot-brand p{color:var(--bone-dim);font-size:.9rem;max-width:18rem;margin-bottom:1rem}
+.foot-brand .since{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin-bottom:1rem}
+.foot-col h4{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin-bottom:1.1rem}
+.foot-col a,.foot-col .li{display:block;color:var(--bone-dim);font-size:.92rem;margin-bottom:.6rem;transition:color .25s}
+.foot-col a:hover{color:var(--bone)}
+.socials{display:flex;gap:.7rem}
+.socials a{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--bone-dim);transition:.3s;margin:0}
+.socials a:hover{border-color:var(--brass);color:var(--brass);background:rgba(176,141,73,.08)}
+.socials svg{width:18px;height:18px}
+.foot-bottom{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-size:.74rem;letter-spacing:.06em;color:#6f6557}
+
+/* mobile menu */
+.mobile-menu{position:fixed;inset:0;z-index:140;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;transform:translateY(-100%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.mobile-menu.open{transform:translateY(0)}
+.mobile-menu img.mlogo{height:80px;width:auto;margin-bottom:1rem}
+.mobile-menu a{font-family:var(--ff-display);font-size:1.85rem;color:var(--bone)}
+.mobile-menu a.book{margin-top:1rem;font-family:var(--ff-body);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;background:var(--brass);color:var(--black);padding:1rem 2.4rem}
+.mobile-menu .close{position:absolute;top:1.6rem;right:1.6rem;background:none;border:0;color:var(--bone);font-size:2rem;cursor:pointer}
+
+@media(max-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:880px){
+  .navlinks,.nav-book{display:none}
+  .burger{display:flex}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .toolbar{top:60px}
+  .filter-toggle{display:inline-flex;align-items:center;gap:.5rem;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--bone);padding:.85rem 1.1rem;border:1px solid var(--line);cursor:pointer;background:none}
+  .filter-toggle svg{width:16px;height:16px;color:var(--brass)}
+  /* filters become slide-out */
+  .filters{position:fixed;top:0;right:0;height:100%;width:min(300px,85%);background:var(--charcoal);border-left:1px solid var(--line);z-index:130;transform:translateX(100%);transition:transform .4s cubic-bezier(.7,0,.2,1);flex-direction:column;gap:0;padding:1.5rem;overflow-y:auto}
+  .filters.open{transform:translateX(0)}
+  .filters .filters-title{display:block;font-family:var(--ff-display);font-size:1.5rem;color:var(--bone);margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+  .filter{width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);padding:1rem .2rem;font-size:.86rem}
+  .filter.active,.filter:hover{background:none;color:var(--brass-bright);border-color:var(--line)}
+  .filter.active::before{content:"✓ "}
+  .fab{display:flex}
+  .cart-btn .cart-label{display:none}
+}
+@media(min-width:881px){.filters-title{display:none}}
+@media(max-width:520px){
+  .grid{grid-template-columns:1fr}
+  .card{flex-direction:row}
+  .card .img{width:130px;flex:none;aspect-ratio:auto}
+  .card .body{padding:1rem}
+  .card h3{font-size:1.1rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== BOOKING MODAL ===== */
+.bk-overlay{position:fixed;inset:0;z-index:200;background:rgba(8,7,6,.72);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .35s}
+.bk-overlay.open{opacity:1;pointer-events:auto}
+.bk-modal{width:min(640px,100%);max-height:92vh;background:linear-gradient(165deg,#1c1713,#100d0b);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6);display:flex;flex-direction:column;transform:translateY(24px) scale(.98);transition:transform .4s cubic-bezier(.2,.7,.2,1);overflow:hidden}
+.bk-overlay.open .bk-modal{transform:none}
+.bk-head{display:flex;align-items:center;justify-content:space-between;padding:1.3rem 1.6rem;border-bottom:1px solid var(--line);flex:none}
+.bk-head .bk-brand{display:flex;align-items:center;gap:.6rem}
+.bk-head .bk-brand img{height:38px;width:auto}
+.bk-head .bk-brand .t{font-family:var(--ff-display);font-size:1.15rem;font-weight:600}
+.bk-close{background:none;border:0;color:var(--bone-dim);font-size:1.8rem;line-height:1;cursor:pointer;transition:color .25s}
+.bk-close:hover{color:var(--bone)}
+/* progress */
+.bk-progress{display:flex;gap:.4rem;padding:1rem 1.6rem;border-bottom:1px solid var(--line);flex:none}
+.bk-step{flex:1;text-align:center}
+.bk-step .bar{height:3px;background:var(--line);border-radius:2px;transition:background .35s}
+.bk-step.active .bar,.bk-step.done .bar{background:var(--brass)}
+.bk-step .lbl{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#6f6557;margin-top:.45rem;transition:color .35s}
+.bk-step.active .lbl{color:var(--brass-bright)}.bk-step.done .lbl{color:var(--bone-dim)}
+@media(max-width:560px){.bk-step .lbl{display:none}}
+/* body */
+.bk-body{padding:1.6rem;overflow-y:auto;flex:1}
+.bk-pane{display:none;animation:bkfade .4s}
+.bk-pane.show{display:block}
+@keyframes bkfade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.bk-pane h3{font-size:1.7rem;margin-bottom:.3rem}
+.bk-pane .sub{color:var(--bone-dim);font-size:.9rem;margin-bottom:1.3rem}
+/* treatment cards */
+.bk-svc{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;text-align:left;border:1px solid var(--line);background:linear-gradient(160deg,var(--charcoal-2),transparent);padding:1rem 1.2rem;margin-bottom:.7rem;cursor:pointer;transition:.3s;color:var(--bone)}
+.bk-svc:hover{border-color:var(--brass);transform:translateX(3px)}
+.bk-svc.sel{border-color:var(--brass);background:rgba(176,141,73,.12)}
+.bk-svc .nm{font-family:var(--ff-display);font-size:1.3rem;font-weight:600;line-height:1.1}
+.bk-svc .info-wrap{display:flex;flex-direction:column;gap:.3rem}
+.bk-svc .dur{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--bone-dim)}
+.bk-svc .pr{font-family:var(--ff-display);font-size:1.5rem;color:var(--brass-bright);white-space:nowrap}
+/* calendar */
+.bk-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.bk-cal-head button{background:none;border:1px solid var(--line);color:var(--bone);width:38px;height:38px;cursor:pointer;transition:.25s;display:grid;place-items:center}
+.bk-cal-head button:hover:not(:disabled){border-color:var(--brass);color:var(--brass)}
+.bk-cal-head button:disabled{opacity:.3;cursor:not-allowed}
+.bk-cal-head .mon{font-family:var(--ff-display);font-size:1.4rem;text-transform:capitalize}
+.bk-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem}
+.bk-cal .dow{text-align:center;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--brass);padding:.4rem 0}
+.bk-day{aspect-ratio:1;border:1px solid var(--line);background:none;color:var(--bone);cursor:pointer;transition:.25s;font-size:.95rem;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.bk-day:hover:not(:disabled){border-color:var(--brass);background:rgba(176,141,73,.1)}
+.bk-day:disabled{opacity:.25;cursor:not-allowed}
+.bk-day.empty{border:0;cursor:default}
+.bk-day.sel{background:var(--brass);color:var(--black);border-color:var(--brass);font-weight:600}
+/* time slots */
+.bk-times{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:.6rem}
+.bk-time{border:1px solid var(--line);background:none;color:var(--bone);padding:.9rem .5rem;cursor:pointer;transition:.25s;font-size:.98rem;font-variant-numeric:tabular-nums;text-align:center}
+.bk-time:hover{border-color:var(--brass);background:rgba(176,141,73,.1)}
+.bk-time.sel{background:var(--brass);color:var(--black);border-color:var(--brass);font-weight:600}
+/* form */
+.bk-field{margin-bottom:1rem}
+.bk-field label{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin-bottom:.4rem}
+.bk-field input,.bk-field textarea{width:100%;background:var(--charcoal);border:1px solid var(--line);color:var(--bone);font-family:var(--ff-body);font-size:1rem;padding:.85rem 1rem;outline:none;transition:.25s}
+.bk-field input:focus,.bk-field textarea:focus{border-color:var(--brass)}
+.bk-field textarea{resize:vertical;min-height:70px}
+.bk-field.err input{border-color:#c06a5a}
+.bk-row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:480px){.bk-row2{grid-template-columns:1fr;gap:0}}
+/* summary */
+.bk-sum{border:1px solid var(--line);background:linear-gradient(160deg,var(--charcoal-2),transparent);padding:1.3rem 1.4rem}
+.bk-sum .r{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid rgba(176,141,73,.12);font-size:.95rem}
+.bk-sum .r:last-child{border-bottom:0}
+.bk-sum .r .k{color:var(--bone-dim);letter-spacing:.04em}
+.bk-sum .r .v{color:var(--bone);text-align:right;font-weight:500}
+.bk-sum .r .v.price{font-family:var(--ff-display);font-size:1.3rem;color:var(--brass-bright)}
+/* success */
+.bk-success{text-align:center;padding:2rem 1rem}
+.bk-success .check{width:80px;height:80px;border:2px solid var(--green);border-radius:50%;display:grid;place-items:center;margin:0 auto 1.4rem;color:var(--green);animation:bkpop .5s}
+.bk-success .check svg{width:40px;height:40px}
+@keyframes bkpop{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.bk-success h3{font-size:2.1rem;margin-bottom:.6rem}
+.bk-success p{color:var(--bone-dim);max-width:24rem;margin:0 auto .4rem}
+/* footer */
+.bk-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 1.6rem;border-top:1px solid var(--line);flex:none}
+.bk-back{background:none;border:0;color:var(--bone-dim);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:color .25s;display:inline-flex;align-items:center;gap:.4rem}
+.bk-back:hover{color:var(--bone)}
+.bk-back svg{width:14px;height:14px}
+.bk-back[hidden]{visibility:hidden}
+.bk-next{padding:.95rem 1.8rem}
+.bk-next:disabled{opacity:.4;cursor:not-allowed}
+.bk-note{font-size:.72rem;color:#6f6557;text-align:center;padding:0 1.6rem 1.2rem;font-style:italic}
+
+
+</style>
+</head>
+<body>
+
+<div class="topnotice">Gratis advies in de zaak &middot; ook verkrijgbaar aan de Midstraat in <b>Joure</b></div>
+
+<header id="header">
+  <nav class="wrap">
+    <a href="index.html" class="brand" aria-label="Heerschap Barbier home">
+      <img src="assets/logo.png" alt="Heerschap Barbier logo">
+      <span class="name"><span class="t">Heerschap</span><span class="s">Barbier &middot; Joure</span></span>
+    </a>
+    <ul class="navlinks">
+      <li><a href="index.html#over">Over ons</a></li>
+      <li><a href="index.html#salim">Salim</a></li>
+      <li><a href="index.html#diensten">Tarieven</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="cart-btn" id="cartOpen" aria-label="Winkelwagen openen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg>
+        <span class="cart-label">Winkelwagen</span> <span class="cart-count" id="cartCountNav">(0)</span>
+      </button>
+      <a href="https://heerschap-barbier.salonized.com/" target="_blank" rel="noopener" class="btn btn-primary nav-book">Afspraak</a>
+      <button class="burger" id="burger" aria-label="Menu openen"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close" id="closeMenu" aria-label="Sluiten">&times;</button>
+  <img src="assets/logo.png" alt="Heerschap Barbier" class="mlogo">
+  <a href="index.html#over">Over ons</a><a href="index.html#salim">Salim</a><a href="index.html#diensten">Tarieven</a>
+  <a href="shop.html">Shop</a><a href="index.html#contact">Contact</a>
+  <a href="https://heerschap-barbier.salonized.com/" target="_blank" rel="noopener" class="book">Afspraak maken</a>
+</div>
+
+<!-- HERO -->
+<section class="shop-hero">
+  <div class="bg" aria-hidden="true"><img src="assets/shop-hero.png" alt=""></div>
+  <div class="wrap inner">
+    <span class="eyebrow">Webshop</span>
+    <h1>Verzorging voor heren.</h1>
+    <p>De producten die wij dagelijks gebruiken in de stoel, nu ook voor thuis.</p>
+  </div>
+</section>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="wrap toolbar-inner">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="search" id="searchInput" placeholder="Zoek een product..." autocomplete="off" aria-label="Zoek een product">
+    </div>
+    <button class="filter-toggle" id="filterToggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters</button>
+    <div class="filters" id="filters">
+      <span class="filters-title">Filters</span>
+      <button class="filter active" data-cat="all">Alles</button>
+      <button class="filter" data-cat="pomade">Pomade</button>
+      <button class="filter" data-cat="baardscheren">Baard &amp; Scheren</button>
+      <button class="filter" data-cat="tonic">Haar Tonic</button>
+      <button class="filter" data-cat="gelwax">Gel &amp; Wax</button>
+      <button class="filter" data-cat="merch">Merchandise</button>
+      <button class="filter" data-cat="waardebon">Waardebonnen</button>
+    </div>
+  </div>
+</div>
+
+<!-- GRID -->
+<main class="shop-main">
+  <div class="wrap">
+    <div class="result-info" id="resultInfo"></div>
+    <div class="grid" id="grid"></div>
+    <div class="no-results" id="noResults" style="display:none">Geen producten gevonden.</div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/logo.png" alt="Heerschap Barbier logo">
+        <div class="since">&#9733; Vakmanschap sinds 2018</div>
+        <p>Traditionele barbiersalon voor heren van alle leeftijden, in hartje Joure.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/heerschapbarbierjoure/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://www.facebook.com/heerschapbarbierjoure/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 8h2V5h-2a3 3 0 00-3 3v2H9v3h2v6h3v-6h2l1-3h-3V8a1 1 0 011-1z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col"><h4>Navigatie</h4><a href="index.html#over">Over ons</a><a href="index.html#salim">Salim</a><a href="index.html#reviews">Reviews</a><a href="index.html#werk">Recent werk</a><a href="index.html#diensten">Tarieven</a><a href="shop.html">Shop</a></div>
+      <div class="foot-col"><h4>Contact</h4><a href="https://www.google.com/maps/place/Midstraat+56,+8501+AS+Joure" target="_blank" rel="noopener">Midstraat 56<br>8501 AS Joure</a><a href="tel:+31513851396">0513 851 396</a><a href="mailto:info@heerschapbarbier.nl">info@heerschapbarbier.nl</a><a href="https://heerschap-barbier.salonized.com/" target="_blank" rel="noopener" style="color:var(--brass-bright)">Online afspraak maken &rarr;</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 Heerschap Barbier &middot; Alle rechten voorbehouden &middot; KvK 73096725</span>
+      <span>Demo-ontwerp door Klik Klant</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="overlay" id="overlay"></div>
+<aside class="cart" id="cart" aria-label="Winkelwagen">
+  <div class="cart-head">
+    <h2>Winkelwagen</h2>
+    <button class="cart-close" id="cartClose" aria-label="Sluiten">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-row"><span>Subtotaal</span><span id="subtotal">&euro;0,00</span></div>
+    <div class="cart-row total"><span>Totaal</span><span class="v" id="total">&euro;0,00</span></div>
+    <a href="https://www.heerschapbarbier.nl/shop/" target="_blank" rel="noopener" class="btn btn-primary checkout">Doorgaan naar afrekenen</a>
+    <p class="cart-note">Afrekenen verloopt veilig via de offici&euml;le Heerschap webshop.</p>
+  </div>
+</aside>
+
+<!-- FLOATING CART (mobile) -->
+<button class="fab" id="fab" aria-label="Winkelwagen openen">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg>
+  <span class="fab-count" id="fabCount">0</span>
+</button>
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Toegevoegd aan winkelwagen</span></div>
+
+<script>
+const PRODUCTS = [{"id": 1, "name": "Reuzel Pink Grease Heavy Hold", "price": 15.95, "priceLabel": "€15,95", "cat": "pomade", "catLabel": "Pomade", "img": "assets/Reuzel-Pink-Grease-Heavy-Hold-113g.jpg", "desc": "Heavy hold met hoge glans, voor klassieke kapsels."}, {"id": 2, "name": "Reuzel Blue Strong Hold", "price": 15.95, "priceLabel": "€15,95", "cat": "pomade", "catLabel": "Pomade", "img": "assets/Reuzel-Blue-Strong-Hold-113g.jpg", "desc": "Sterke hold met glans, op waterbasis en eenvoudig uit te wassen."}, {"id": 3, "name": "Reuzel Green Grease Medium Hold", "price": 15.95, "priceLabel": "€15,95", "cat": "pomade", "catLabel": "Pomade", "img": "assets/Reuzel-Green-Grease-Medium-Hold-113g.jpg", "desc": "Medium hold met glans voor een natuurlijke, soepele finish."}, {"id": 4, "name": "Reuzel Red High Sheen Pomade", "price": 15.95, "priceLabel": "€15,95", "cat": "pomade", "catLabel": "Pomade", "img": "assets/Reuzel-Red-High-Sheen-Pomade-113g.jpg", "desc": "Op waterbasis met hoge glans en flexibele hold."}, {"id": 5, "name": "Reuzel Clay Matte Pomade", "price": 16.95, "priceLabel": "€16,95", "cat": "pomade", "catLabel": "Pomade", "img": "assets/Reuzel-Clay-Matte-Pomade-113g.jpg", "desc": "Matte finish met stevige hold voor een natuurlijke look."}, {"id": 6, "name": "Reuzel Extreme Hold Matte Pomade", "price": 16.95, "priceLabel": "€16,95", "cat": "pomade", "catLabel": "Pomade", "img": "assets/Reuzel-Extreme-Hold-Matte-Pomade-113g.jpg", "desc": "Extra sterke hold met een volledig matte afwerking."}, {"id": 7, "name": "Reuzel Fiber Pomade", "price": 19.0, "priceLabel": "€19,00", "cat": "pomade", "catLabel": "Pomade", "img": "assets/Reuzel-Fiber-Pomade-113g.jpg", "desc": "Fiber-textuur voor volume en een matte, natuurlijke hold."}, {"id": 8, "name": "Suavecito Pomade Original", "price": 17.95, "priceLabel": "€17,95", "cat": "pomade", "catLabel": "Pomade", "img": "assets/SUAVECITO-Pomade-Original.jpg", "desc": "Medium hold op waterbasis met een lichte glans."}, {"id": 9, "name": "Suavecito Oil Based Pomade", "price": 15.95, "priceLabel": "€15,95", "cat": "pomade", "catLabel": "Pomade", "img": "assets/oil-based-pomade-300x300.jpg", "desc": "Op oliebasis voor sterke hold en een rijke glans."}, {"id": 10, "name": "Black & White Original Pomade", "price": 12.95, "priceLabel": "€12,95", "cat": "pomade", "catLabel": "Pomade", "img": "assets/black-white-original-pomade-300x300.jpg", "desc": "Klassieke pomade met een traditionele, blijvende hold."}, {"id": 11, "name": "Reuzel Baard Balsem", "price": 15.0, "priceLabel": "€15,00", "cat": "baardscheren", "catLabel": "Baard & Scheren", "img": "assets/Reuzel-Baard-Balsem.jpg", "desc": "Verzorgt en temt de baard, voor controle en glans."}, {"id": 12, "name": "Reuzel Baard Balsem Wood & Spice", "price": 15.0, "priceLabel": "€15,00", "cat": "baardscheren", "catLabel": "Baard & Scheren", "img": "assets/Reuzel-Baard-Balsem-Wood-Spice.jpg", "desc": "Baardbalsem met een warme, houtachtige geur."}, {"id": 13, "name": "Proraso Baard Olie Wood & Spice", "price": 16.95, "priceLabel": "€16,95", "cat": "baardscheren", "catLabel": "Baard & Scheren", "img": "assets/Proraso-Baard-Olie-Wood-Spice.jpg", "desc": "Voedende baardolie die verzacht en verzorgt."}, {"id": 14, "name": "Proraso Baard Olie Refreshing", "price": 16.95, "priceLabel": "€16,95", "cat": "baardscheren", "catLabel": "Baard & Scheren", "img": "assets/Proraso-Baard-Olie-Refreshing.png", "desc": "Verfrissende baardolie met eucalyptus en menthol."}, {"id": 15, "name": "Proraso Scheercreme Blue Aloe Vera & Vitamine E", "price": 7.95, "priceLabel": "€7,95", "cat": "baardscheren", "catLabel": "Baard & Scheren", "img": "assets/Proraso-Scheercreme-Tube-Blue-Aloe-Vera-Vitamine-E.jpg", "desc": "Scheercrème met aloë vera en vitamine E voor een soepele scheerbeurt."}, {"id": 16, "name": "Proraso Scheercreme White", "price": 7.95, "priceLabel": "€7,95", "cat": "baardscheren", "catLabel": "Baard & Scheren", "img": "assets/Proraso-Scheercreme-White-tube-1.jpg", "desc": "Zachte scheercrème met groene thee en haver, voor de gevoelige huid."}, {"id": 17, "name": "Proraso Scheercreme Original", "price": 7.95, "priceLabel": "€7,95", "cat": "baardscheren", "catLabel": "Baard & Scheren", "img": "assets/Proraso-Scheercreme-Tube-150ml-300x300.jpg", "desc": "De klassieke scheercrème met eucalyptus en menthol."}, {"id": 18, "name": "Proraso Scheercreme Sandalwood", "price": 7.95, "priceLabel": "€7,95", "cat": "baardscheren", "catLabel": "Baard & Scheren", "img": "assets/Proraso-Scheerzeep-Red-Sandalwood-Karite-Butter.jpg", "desc": "Verzorgende scheercrème met sandelhout en karité."}, {"id": 19, "name": "Proraso Scheerzeep Green Eucalyptus & Menthol", "price": 6.95, "priceLabel": "€6,95", "cat": "baardscheren", "catLabel": "Baard & Scheren", "img": "assets/Proraso-Scheerzeep-Green-Eucalyptus-Menthol.jpg", "desc": "Klassieke scheerzeep met eucalyptus en menthol."}, {"id": 20, "name": "Proraso Scheerzeep Red Sandalwood & Karite Butter", "price": 6.95, "priceLabel": "€6,95", "cat": "baardscheren", "catLabel": "Baard & Scheren", "img": "assets/Proraso-Scheerzeep-Red-Sandalwood-Karite-Butter.jpg", "desc": "Scheerzeep met sandelhout en karité voor een rijke schuimopbouw."}, {"id": 21, "name": "Proraso Scheerzeep White Green Tea & Oatmeal", "price": 6.95, "priceLabel": "€6,95", "cat": "baardscheren", "catLabel": "Baard & Scheren", "img": "assets/Proraso-Scheerzeep-White-Green-Tea-Oatmeal.jpg", "desc": "Milde scheerzeep met groene thee en haver."}, {"id": 22, "name": "Cut-Throat Scheermes Bluebeards Revenge", "price": 15.5, "priceLabel": "€15,50", "cat": "baardscheren", "catLabel": "Baard & Scheren", "img": "assets/the-bluebeards-revenge-shavette-razor.jpg", "desc": "Klassiek scheermes voor de echte traditional shave."}, {"id": 23, "name": "Captain Fawcett Badger Scheerkwast", "price": 49.95, "priceLabel": "€49,95", "cat": "baardscheren", "catLabel": "Baard & Scheren", "img": "assets/Captain_Fawcett_scheerkwast_dashaar_6x9-300x300.jpg", "desc": "Dassenhaar scheerkwast voor een rijke, warme schuimopbouw."}, {"id": 24, "name": "Omega Scheerkwast Varkenshaar", "price": 11.95, "priceLabel": "€11,95", "cat": "baardscheren", "catLabel": "Baard & Scheren", "img": "assets/OMEGA-SCHEERKWAST-VARKENSHAAR-300x300.jpg", "desc": "Scheerkwast van varkenshaar, een betaalbare klassieker."}, {"id": 25, "name": "Ed. Pinaud Clubman Classic Vanilla After Shave", "price": 16.5, "priceLabel": "€16,50", "cat": "baardscheren", "catLabel": "Baard & Scheren", "img": "assets/vanilla-aftershave-lotion-1-300x300.jpg", "desc": "Aftershave lotion met een warme vanillegeur."}, {"id": 26, "name": "Ed. Pinaud Musk After Shave Cologne", "price": 16.5, "priceLabel": "€16,50", "cat": "baardscheren", "catLabel": "Baard & Scheren", "img": "assets/ed-pinaud-musk-after-shave-cologne-300x300.jpg", "desc": "Aftershave cologne met een klassieke muskusgeur."}, {"id": 27, "name": "Ed. Pinaud Original Aftershave", "price": 16.5, "priceLabel": "€16,50", "cat": "baardscheren", "catLabel": "Baard & Scheren", "img": "assets/aftershave-177-ml-300x300.jpg", "desc": "De originele Pinaud aftershave met tijdloze geur."}, {"id": 28, "name": "Ed. Pinaud Special Reserve Aftershave", "price": 16.5, "priceLabel": "€16,50", "cat": "baardscheren", "catLabel": "Baard & Scheren", "img": "assets/clubman-pinaud-after-shave-cologne-special-reserve-300x300.jpg", "desc": "Aftershave cologne met een verfijnde, rijpe geur."}, {"id": 29, "name": "Ed. Pinaud Virgin Island Bay Rum", "price": 16.5, "priceLabel": "€16,50", "cat": "baardscheren", "catLabel": "Baard & Scheren", "img": "assets/402000_pinaud_clubman_virgin_island_bay_rum-1-e1491660990642-300x300.jpg", "desc": "Aftershave met de kruidige geur van bay rum."}, {"id": 30, "name": "JERIS Hair Tonic", "price": 19.95, "priceLabel": "€19,95", "cat": "tonic", "catLabel": "Haar Tonic", "img": "assets/hair-tonic-300x300.jpg", "desc": "Klassieke haartonic voor verzorging en lichte controle."}, {"id": 31, "name": "Reuzel Hair Tonic", "price": 20.95, "priceLabel": "€20,95", "cat": "tonic", "catLabel": "Haar Tonic", "img": "assets/hair-tonic-350-ml-300x300.jpg", "desc": "Haartonic voor grip en een verzorgde, matte finish."}, {"id": 32, "name": "Reuzel Grooming Tonic", "price": 20.95, "priceLabel": "€20,95", "cat": "tonic", "catLabel": "Haar Tonic", "img": "assets/grooming-tonic-350-ml-300x300.jpg", "desc": "Grooming tonic voor lichte hold en voorbereiding van het haar."}, {"id": 33, "name": "Reuzel Fiber Gel", "price": 14.95, "priceLabel": "€14,95", "cat": "gelwax", "catLabel": "Gel & Wax", "img": "assets/reuzel-fiber-gel.jpg", "desc": "Gel-fiber hybride voor textuur en flexibele hold."}, {"id": 34, "name": "Morfose Men Pro Hair Wax X5", "price": 8.0, "priceLabel": "€8,00", "cat": "gelwax", "catLabel": "Gel & Wax", "img": "assets/morfose-style-aqua-wax-hard-150-ml-300x300.jpg", "desc": "Stevige wax op waterbasis voor een strakke finish."}, {"id": 35, "name": "Heerschap Barbier Classic Cuts & Shaves T-shirt", "price": 22.0, "priceLabel": "€22,00", "cat": "merch", "catLabel": "Merchandise", "img": "assets/t-shirt-zwart-tinified-300x300.png", "desc": "Eigen Heerschap-merchandise. Verkrijgbaar in meerdere maten."}, {"id": 36, "name": "Knippen Waardebon", "price": 20.5, "priceLabel": "€20,50 – €24,50", "cat": "waardebon", "catLabel": "Waardebon", "img": "assets/waardebon-knippen-tinified-600x600.png", "desc": "Cadeaubon voor een knipbeurt."}, {"id": 37, "name": "Scheren Waardebon", "price": 18.0, "priceLabel": "€18,00 – €22,00", "cat": "waardebon", "catLabel": "Waardebon", "img": "assets/waardebon-scheren-tinified-600x600.png", "desc": "Cadeaubon voor een scheerbeurt."}, {"id": 38, "name": "Knippen & Scheren Waardebon", "price": 39.0, "priceLabel": "€39,00 – €44,00", "cat": "waardebon", "catLabel": "Waardebon", "img": "assets/waardebon-knippen-scheren-tinified-300x300.png", "desc": "Cadeaubon voor de complete behandeling."}];
+const EUR = n => "\u20ac" + n.toFixed(2).replace(".", ",");
+
+/* ---------- state ---------- */
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("heerschap_cart") || "{}"); } catch(e){ cart = {}; }
+function save(){ try { localStorage.setItem("heerschap_cart", JSON.stringify(cart)); } catch(e){} }
+
+let activeCat = "all";
+let query = "";
+
+/* ---------- render grid ---------- */
+const grid = document.getElementById("grid");
+const noResults = document.getElementById("noResults");
+const resultInfo = document.getElementById("resultInfo");
+
+function renderGrid(){
+  const q = query.trim().toLowerCase();
+  const list = PRODUCTS.filter(p=>{
+    const okCat = activeCat==="all" || p.cat===activeCat;
+    const okQ = !q || p.name.toLowerCase().includes(q) || p.catLabel.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+    return okCat && okQ;
+  });
+  grid.innerHTML = list.map(p=>`
+    <article class="card">
+      <div class="img"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
+      <div class="body">
+        <span class="cat">${p.catLabel}</span>
+        <h3>${p.name}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="pricerow">
+          <span class="price">${p.priceLabel}</span>
+          <button class="add-btn" data-id="${p.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Toevoegen</button>
+        </div>
+      </div>
+    </article>`).join("");
+  noResults.style.display = list.length ? "none" : "block";
+  resultInfo.textContent = list.length + (list.length===1?" product":" producten");
+}
+
+/* ---------- cart ops ---------- */
+function cartCount(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
+function addToCart(id){
+  cart[id] = (cart[id]||0) + 1;
+  save(); updateCartUI(); bumpFab(); showToast();
+}
+function setQty(id, q){
+  if(q<=0){ delete cart[id]; } else { cart[id]=q; }
+  save(); updateCartUI();
+}
+
+function updateCartUI(){
+  const c = cartCount();
+  document.getElementById("cartCountNav").textContent = "("+c+")";
+  document.getElementById("fabCount").textContent = c;
+  // items
+  const wrap = document.getElementById("cartItems");
+  const ids = Object.keys(cart);
+  if(!ids.length){
+    wrap.innerHTML = '<div class="cart-empty">Je winkelwagen is nog leeg.</div>';
+  } else {
+    wrap.innerHTML = ids.map(id=>{
+      const p = PRODUCTS.find(x=>x.id==id); if(!p) return "";
+      const q = cart[id];
+      return `<div class="citem">
+        <div class="thumb"><img src="${p.img}" alt="${p.name}"></div>
+        <div class="info">
+          <div class="nm">${p.name}</div>
+          <div class="pr">${EUR(p.price)}</div>
+          <div class="controls">
+            <button class="qty-btn" data-act="dec" data-id="${id}" aria-label="Minder">&minus;</button>
+            <span class="qty-num">${q}</span>
+            <button class="qty-btn" data-act="inc" data-id="${id}" aria-label="Meer">+</button>
+            <button class="remove" data-act="rem" data-id="${id}">Verwijderen</button>
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  // totals
+  const sub = ids.reduce((s,id)=>{ const p=PRODUCTS.find(x=>x.id==id); return s + (p? p.price*cart[id]:0); },0);
+  document.getElementById("subtotal").innerHTML = EUR(sub);
+  document.getElementById("total").innerHTML = EUR(sub);
+}
+
+/* ---------- cart drawer ---------- */
+const overlay=document.getElementById("overlay"), cartEl=document.getElementById("cart");
+function openCart(){ cartEl.classList.add("open"); overlay.classList.add("show"); document.body.classList.add("no-scroll"); }
+function closeCart(){ cartEl.classList.remove("open"); overlay.classList.remove("show"); document.body.classList.remove("no-scroll"); }
+document.getElementById("cartOpen").onclick=openCart;
+document.getElementById("fab").onclick=openCart;
+document.getElementById("cartClose").onclick=closeCart;
+
+/* ---------- toast & fab bump ---------- */
+let toastTimer;
+function showToast(){
+  const t=document.getElementById("toast"); t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),1800);
+}
+function bumpFab(){ const f=document.getElementById("fab"); f.classList.remove("bump"); void f.offsetWidth; f.classList.add("bump"); }
+
+/* ---------- events (delegation) ---------- */
+grid.addEventListener("click", e=>{
+  const btn = e.target.closest(".add-btn"); if(!btn) return;
+  addToCart(+btn.dataset.id);
+  btn.classList.add("added");
+  const orig = btn.innerHTML;
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Toegevoegd';
+  setTimeout(()=>{ btn.classList.remove("added"); btn.innerHTML = orig; }, 1300);
+});
+document.getElementById("cartItems").addEventListener("click", e=>{
+  const b = e.target.closest("[data-act]"); if(!b) return;
+  const id=b.dataset.id, act=b.dataset.act;
+  if(act==="inc") setQty(id, (cart[id]||0)+1);
+  if(act==="dec") setQty(id, (cart[id]||0)-1);
+  if(act==="rem") setQty(id, 0);
+});
+
+/* ---------- overlay closes both cart and filters ---------- */
+overlay.addEventListener("click", ()=>{ closeCart(); closeFilters(); });
+
+/* ---------- search ---------- */
+document.getElementById("searchInput").addEventListener("input", e=>{ query=e.target.value; renderGrid(); });
+
+/* ---------- filters ---------- */
+const filtersEl=document.getElementById("filters");
+document.querySelectorAll(".filter").forEach(f=>f.onclick=()=>{
+  document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+  f.classList.add("active"); activeCat=f.dataset.cat; renderGrid();
+  if(window.innerWidth<=880) closeFilters();
+});
+function openFilters(){ filtersEl.classList.add("open"); overlay.classList.add("show"); document.body.classList.add("no-scroll"); }
+function closeFilters(){ filtersEl.classList.remove("open"); if(!cartEl.classList.contains("open")){ overlay.classList.remove("show"); document.body.classList.remove("no-scroll"); } }
+document.getElementById("filterToggle").onclick=openFilters;
+
+/* ---------- mobile menu ---------- */
+const mm=document.getElementById("mobileMenu");
+document.getElementById("burger").onclick=()=>mm.classList.add("open");
+document.getElementById("closeMenu").onclick=()=>mm.classList.remove("open");
+mm.querySelectorAll("a").forEach(a=>a.onclick=()=>mm.classList.remove("open"));
+
+/* ---------- init ---------- */
+renderGrid(); updateCartUI();
+</script>
+<!-- ===== BOOKING MODAL ===== -->
+<div class="bk-overlay" id="bkOverlay" role="dialog" aria-modal="true" aria-label="Afspraak maken">
+  <div class="bk-modal">
+    <div class="bk-head">
+      <div class="bk-brand"><img src="assets/logo.png" alt=""><span class="t">Afspraak maken</span></div>
+      <button class="bk-close" id="bkClose" aria-label="Sluiten">&times;</button>
+    </div>
+    <div class="bk-progress" id="bkProgress">
+      <div class="bk-step" data-s="1"><div class="bar"></div><div class="lbl">Dienst</div></div>
+      <div class="bk-step" data-s="2"><div class="bar"></div><div class="lbl">Datum</div></div>
+      <div class="bk-step" data-s="3"><div class="bar"></div><div class="lbl">Tijd</div></div>
+      <div class="bk-step" data-s="4"><div class="bar"></div><div class="lbl">Gegevens</div></div>
+      <div class="bk-step" data-s="5"><div class="bar"></div><div class="lbl">Bevestigen</div></div>
+    </div>
+    <div class="bk-body" id="bkBody">
+      <!-- STEP 1: service -->
+      <div class="bk-pane" data-pane="1">
+        <h3>Kies je behandeling</h3>
+        <p class="sub">Selecteer wat je bij ons wilt laten doen.</p>
+        <div id="bkSvcList"></div>
+      </div>
+      <!-- STEP 2: date -->
+      <div class="bk-pane" data-pane="2">
+        <h3>Kies een datum</h3>
+        <p class="sub">We zijn dinsdag t/m zaterdag geopend.</p>
+        <div class="bk-cal-head">
+          <button id="bkPrevMon" aria-label="Vorige maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <span class="mon" id="bkMonth"></span>
+          <button id="bkNextMon" aria-label="Volgende maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+        <div class="bk-cal" id="bkCal"></div>
+      </div>
+      <!-- STEP 3: time -->
+      <div class="bk-pane" data-pane="3">
+        <h3>Kies een tijd</h3>
+        <p class="sub" id="bkTimeSub">Beschikbare tijden.</p>
+        <div class="bk-times" id="bkTimes"></div>
+      </div>
+      <!-- STEP 4: details -->
+      <div class="bk-pane" data-pane="4">
+        <h3>Je gegevens</h3>
+        <p class="sub">We gebruiken dit alleen om je afspraak te bevestigen.</p>
+        <div class="bk-row2">
+          <div class="bk-field"><label>Voornaam *</label><input type="text" id="bkFirst" autocomplete="given-name"></div>
+          <div class="bk-field"><label>Achternaam *</label><input type="text" id="bkLast" autocomplete="family-name"></div>
+        </div>
+        <div class="bk-field"><label>Telefoonnummer *</label><input type="tel" id="bkPhone" autocomplete="tel" inputmode="tel"></div>
+        <div class="bk-field"><label>E-mail (optioneel)</label><input type="email" id="bkEmail" autocomplete="email" inputmode="email"></div>
+        <div class="bk-field"><label>Opmerkingen (optioneel)</label><textarea id="bkNotes" rows="2"></textarea></div>
+      </div>
+      <!-- STEP 5: overview -->
+      <div class="bk-pane" data-pane="5">
+        <h3>Controleer je afspraak</h3>
+        <p class="sub">Klopt alles? Bevestig dan je reservering.</p>
+        <div class="bk-sum" id="bkSummary"></div>
+      </div>
+      <!-- SUCCESS -->
+      <div class="bk-pane" data-pane="6">
+        <div class="bk-success">
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h3>Bedankt voor uw reservering</h3>
+          <p id="bkSuccessLine">We hebben je aanvraag ontvangen.</p>
+          <p>Je ontvangt een bevestiging en we zien je graag aan de Midstraat 56 in Joure.</p>
+        </div>
+      </div>
+    </div>
+    <div class="bk-foot" id="bkFoot">
+      <button class="bk-back" id="bkBack" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>Terug</button>
+      <button class="btn btn-primary bk-next" id="bkNext" disabled>Volgende</button>
+    </div>
+    <p class="bk-note">Demo-reserveringssysteem · in de live versie gekoppeld aan de agenda van Heerschap Barbier.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  const TREATMENTS=[
+    {n:"Heren knippen",p:"€29",d:"30 min"},
+    {n:"Knippen & baardtrim-shave",p:"€47",d:"45 min"},
+    {n:"Knippen & hot towel shave",p:"€59",d:"60 min"},
+    {n:"Traditional hot towel shave",p:"€29",d:"30 min"},
+    {n:"Baardtrim-shave",p:"€20",d:"15 min"},
+    {n:"Head-shave",p:"€29",d:"30 min"},
+    {n:"Zijkanten / fade",p:"€29",d:"30 min"},
+    {n:"Vader & zoon",p:"€52",d:"45 min"}
+  ];
+  // opening hours by weekday for slot generation (0=Sun..6=Sat); null=closed
+  const HOURS={0:null,1:null,2:[10,18],3:[10,18],4:[10,20.5],5:[10,18],6:[9,17]};
+  const DOW=["Ma","Di","Wo","Do","Vr","Za","Zo"];
+  const MONTHS=["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+
+  const ov=document.getElementById("bkOverlay");
+  const body=document.getElementById("bkBody");
+  const nextBtn=document.getElementById("bkNext"), backBtn=document.getElementById("bkBack");
+  const foot=document.getElementById("bkFoot"), note=ov.querySelector(".bk-note");
+  let step=1;
+  const state={svc:null,date:null,time:null};
+  let calMonth=new Date(); calMonth.setDate(1);
+
+  /* ---- open/close ---- */
+  function open(presetName){
+    buildSvcList(presetName);
+    if(presetName){ const t=TREATMENTS.find(x=>x.n===presetName); if(t){ state.svc=t; } }
+    go(state.svc?2:1);
+    ov.classList.add("open"); document.body.classList.add("no-scroll");
+  }
+  function close(){ ov.classList.remove("open"); document.body.classList.remove("no-scroll"); }
+  window.openBooking=open;
+  document.getElementById("bkClose").onclick=close;
+  ov.addEventListener("click",e=>{ if(e.target===ov) close(); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&ov.classList.contains("open")) close(); });
+
+  /* ---- step nav ---- */
+  function setPane(n){
+    body.querySelectorAll(".bk-pane").forEach(p=>p.classList.toggle("show",+p.dataset.pane===n));
+    body.scrollTop=0;
+  }
+  function setProgress(n){
+    document.querySelectorAll(".bk-step").forEach(s=>{
+      const v=+s.dataset.s; s.classList.toggle("active",v===n); s.classList.toggle("done",v<n);
+    });
+  }
+  function go(n){
+    step=n; setPane(n); 
+    if(n<=5) setProgress(n);
+    backBtn.hidden = (n===1 || n===6);
+    if(n===6){ foot.style.display="none"; note.style.display="none"; return; }
+    foot.style.display="flex"; note.style.display="block";
+    if(n===2) buildCal();
+    if(n===3) buildTimes();
+    if(n===5) buildSummary();
+    updateNext();
+    // button label
+    nextBtn.textContent = n===5 ? "Afspraak bevestigen" : "Volgende";
+  }
+  function updateNext(){
+    let ok=false;
+    if(step===1) ok=!!state.svc;
+    else if(step===2) ok=!!state.date;
+    else if(step===3) ok=!!state.time;
+    else if(step===4) ok=valid4(false);
+    else if(step===5) ok=true;
+    nextBtn.disabled=!ok;
+  }
+  nextBtn.onclick=()=>{
+    if(step===4 && !valid4(true)) return;
+    if(step===5){ go(6); buildSuccess(); return; }
+    go(step+1);
+  };
+  backBtn.onclick=()=>{ if(step>1) go(step-1); };
+
+  /* ---- step 1: services ---- */
+  function buildSvcList(presetName){
+    const wrap=document.getElementById("bkSvcList");
+    wrap.innerHTML=TREATMENTS.map(t=>`
+      <button class="bk-svc${state.svc&&state.svc.n===t.n?' sel':''}" data-n="${t.n}">
+        <span class="info-wrap"><span class="nm">${t.n}</span><span class="dur">${t.d}</span></span>
+        <span class="pr">${t.p}</span>
+      </button>`).join("");
+    wrap.querySelectorAll(".bk-svc").forEach(b=>b.onclick=()=>{
+      state.svc=TREATMENTS.find(x=>x.n===b.dataset.n);
+      wrap.querySelectorAll(".bk-svc").forEach(x=>x.classList.remove("sel"));
+      b.classList.add("sel");
+      updateNext();
+      setTimeout(()=>go(2),220); // auto-advance
+    });
+  }
+
+  /* ---- step 2: calendar ---- */
+  function sameDay(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();}
+  function buildCal(){
+    const cal=document.getElementById("bkCal");
+    document.getElementById("bkMonth").textContent=MONTHS[calMonth.getMonth()]+" "+calMonth.getFullYear();
+    const today=new Date(); today.setHours(0,0,0,0);
+    const thisMonthStart=new Date(today.getFullYear(),today.getMonth(),1);
+    document.getElementById("bkPrevMon").disabled = (calMonth<=thisMonthStart);
+    let html=DOW.map(d=>`<div class="dow">${d}</div>`).join("");
+    const first=new Date(calMonth.getFullYear(),calMonth.getMonth(),1);
+    let lead=(first.getDay()+6)%7; // Monday-first
+    for(let i=0;i<lead;i++) html+=`<div class="bk-day empty"></div>`;
+    const days=new Date(calMonth.getFullYear(),calMonth.getMonth()+1,0).getDate();
+    for(let d=1;d<=days;d++){
+      const date=new Date(calMonth.getFullYear(),calMonth.getMonth(),d);
+      const closed=!HOURS[date.getDay()];
+      const past=date<today;
+      const dis=closed||past;
+      const sel=state.date&&sameDay(date,state.date);
+      html+=`<button class="bk-day${sel?' sel':''}" data-d="${d}" ${dis?'disabled':''}>${d}</button>`;
+    }
+    cal.innerHTML=html;
+    cal.querySelectorAll(".bk-day:not(.empty):not([disabled])").forEach(b=>b.onclick=()=>{
+      state.date=new Date(calMonth.getFullYear(),calMonth.getMonth(),+b.dataset.d);
+      state.time=null;
+      cal.querySelectorAll(".bk-day").forEach(x=>x.classList.remove("sel"));
+      b.classList.add("sel");
+      updateNext();
+      setTimeout(()=>go(3),220);
+    });
+  }
+  document.getElementById("bkPrevMon").onclick=()=>{calMonth.setMonth(calMonth.getMonth()-1);buildCal();};
+  document.getElementById("bkNextMon").onclick=()=>{calMonth.setMonth(calMonth.getMonth()+1);buildCal();};
+
+  /* ---- step 3: times ---- */
+  function fmt(h){const hr=Math.floor(h),mn=Math.round((h-hr)*60);return hr+":"+String(mn).padStart(2,"0");}
+  function buildTimes(){
+    const wrap=document.getElementById("bkTimes");
+    const sub=document.getElementById("bkTimeSub");
+    if(!state.date){wrap.innerHTML="";return;}
+    const h=HOURS[state.date.getDay()];
+    const dd=state.date.toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long"});
+    sub.textContent="Beschikbare tijden op "+dd+".";
+    let slots=[];
+    if(h){ for(let t=h[0];t<h[1]-0.4;t+=0.5) slots.push(t); }
+    wrap.innerHTML=slots.map(t=>`<button class="bk-time${state.time===t?' sel':''}" data-t="${t}">${fmt(t)}</button>`).join("");
+    wrap.querySelectorAll(".bk-time").forEach(b=>b.onclick=()=>{
+      state.time=+b.dataset.t;
+      wrap.querySelectorAll(".bk-time").forEach(x=>x.classList.remove("sel"));
+      b.classList.add("sel");
+      updateNext();
+      setTimeout(()=>go(4),200);
+    });
+  }
+
+  /* ---- step 4: validation ---- */
+  function valid4(mark){
+    const f=document.getElementById("bkFirst"),l=document.getElementById("bkLast"),p=document.getElementById("bkPhone");
+    let ok=true;
+    [[f,f.value.trim()],[l,l.value.trim()],[p,p.value.trim().length>=6]].forEach(([el,good])=>{
+      const field=el.closest(".bk-field");
+      if(!good){ ok=false; if(mark) field.classList.add("err"); } else field.classList.remove("err");
+    });
+    return ok;
+  }
+  ["bkFirst","bkLast","bkPhone"].forEach(id=>{
+    document.getElementById(id).addEventListener("input",()=>{ if(step===4) updateNext(); });
+  });
+
+  /* ---- step 5: summary ---- */
+  function dateStr(){ return state.date? state.date.toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long",year:"numeric"}) : ""; }
+  function buildSummary(){
+    const s=document.getElementById("bkSummary");
+    const name=document.getElementById("bkFirst").value.trim()+" "+document.getElementById("bkLast").value.trim();
+    s.innerHTML=`
+      <div class="r"><span class="k">Behandeling</span><span class="v">${state.svc.n}</span></div>
+      <div class="r"><span class="k">Duur</span><span class="v">${state.svc.d}</span></div>
+      <div class="r"><span class="k">Datum</span><span class="v">${dateStr()}</span></div>
+      <div class="r"><span class="k">Tijd</span><span class="v">${fmt(state.time)} uur</span></div>
+      <div class="r"><span class="k">Naam</span><span class="v">${name}</span></div>
+      <div class="r"><span class="k">Telefoon</span><span class="v">${document.getElementById("bkPhone").value.trim()}</span></div>
+      <div class="r"><span class="k">Prijs</span><span class="v price">${state.svc.p}</span></div>`;
+  }
+  function buildSuccess(){
+    document.getElementById("bkSuccessLine").textContent=
+      `Je ${state.svc.n.toLowerCase()} staat genoteerd voor ${dateStr()} om ${fmt(state.time)} uur.`;
+  }
+
+  /* ---- wire all booking triggers ---- */
+  function isBookingLink(a){
+    if(!a) return false;
+    const href=a.getAttribute("href")||"";
+    return href.indexOf("salonized.com")!==-1;
+  }
+  document.addEventListener("click",e=>{
+    const a=e.target.closest("a");
+    if(!a||!isBookingLink(a)) return;
+    e.preventDefault();
+    // if a service card was clicked, preselect its treatment by its <h3>
+    let preset=null;
+    const h3=a.querySelector("h3");
+    if(h3){
+      const label=h3.textContent.trim();
+      const map={"Knippen":"Heren knippen","Tondeuse kort":"Heren knippen","Kleine heren t/m 12":"Heren knippen","Knippen bij leerling-barbier":"Heren knippen"};
+      preset=map[label]||(TREATMENTS.find(t=>t.n===label)?label:null);
+    }
+    open(preset);
+  });
+})();
+</script>
+
+
+</body>
+</html>

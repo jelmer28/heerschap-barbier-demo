@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Heerschap Barbier</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0c0a09;--charcoal:#1a1614;--charcoal-2:#221d1a;--panel:#15110e;--bone:#f2ece0;--bone-dim:#c9c0b2;
+  --brass:#b08d49;--brass-bright:#c9a55e;--line:rgba(176,141,73,.18);--line-soft:rgba(176,141,73,.1);
+  --green:#5fa86a;--red:#c06a5a;--blue:#6a8fb0;--amber:#c9a55e;
+  --ff-display:"Cormorant Garamond",Georgia,serif;--ff-body:"Inter",-apple-system,system-ui,sans-serif;
+  --sidebar:264px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--ff-body);background:var(--black);color:var(--bone);font-weight:300;-webkit-font-smoothing:antialiased;line-height:1.5}
+body.no-scroll{overflow:hidden}
+h1,h2,h3,h4{font-family:var(--ff-display);font-weight:600;line-height:1.05}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--ff-body);cursor:pointer}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgba(176,141,73,.25);border-radius:6px}
+
+.app{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar);background:var(--panel);border-right:1px solid var(--line);position:fixed;top:0;left:0;height:100vh;display:flex;flex-direction:column;z-index:60;transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.sb-brand{display:flex;align-items:center;gap:.7rem;padding:1.3rem 1.4rem;border-bottom:1px solid var(--line)}
+.sb-brand img{height:42px;width:auto}
+.sb-brand .t{font-family:var(--ff-display);font-size:1.2rem;font-weight:600;line-height:1}
+.sb-brand .s{font-size:.56rem;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);display:block;margin-top:3px}
+.sb-nav{padding:1rem .8rem;flex:1;overflow-y:auto}
+.sb-section{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#6f6557;padding:.8rem 1rem .5rem}
+.sb-item{display:flex;align-items:center;gap:.85rem;padding:.8rem 1rem;border-radius:8px;color:var(--bone-dim);font-size:.9rem;letter-spacing:.01em;transition:.22s;border:1px solid transparent;width:100%;text-align:left;background:none;margin-bottom:.2rem}
+.sb-item svg{width:19px;height:19px;flex:none;color:var(--brass);opacity:.8;transition:.22s}
+.sb-item:hover{background:rgba(176,141,73,.07);color:var(--bone)}
+.sb-item.active{background:linear-gradient(90deg,rgba(176,141,73,.16),rgba(176,141,73,.04));color:var(--bone);border-color:var(--line)}
+.sb-item.active svg{opacity:1}
+.sb-foot{padding:1rem;border-top:1px solid var(--line)}
+.sb-quick{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;border:1px solid var(--brass);border-radius:8px;color:var(--black);background:var(--brass);font-size:.82rem;font-weight:500;letter-spacing:.06em;width:100%;justify-content:center;transition:.25s}
+.sb-quick:hover{background:var(--brass-bright)}
+.sb-quick svg{width:16px;height:16px}
+
+/* MAIN */
+.main{flex:1;margin-left:var(--sidebar);min-width:0;display:flex;flex-direction:column}
+
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(12,10,9,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:1rem;padding:.9rem 1.6rem}
+.hamb{display:none;background:none;border:0;color:var(--bone);flex-direction:column;gap:5px}
+.hamb span{width:24px;height:2px;background:var(--bone);display:block}
+.topbar .search{position:relative;flex:1;max-width:420px}
+.topbar .search svg{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--brass);pointer-events:none}
+.topbar .search input{width:100%;background:var(--charcoal);border:1px solid var(--line);color:var(--bone);font-size:.9rem;padding:.7rem .9rem .7rem 2.6rem;border-radius:8px;outline:none;transition:.25s}
+.topbar .search input::placeholder{color:#7a7065}
+.topbar .search input:focus{border-color:var(--brass)}
+.topbar .spacer{flex:1}
+.tb-clock{font-size:.82rem;color:var(--bone-dim);letter-spacing:.03em;text-align:right;white-space:nowrap}
+.tb-clock .d{font-size:.68rem;color:#7a7065;text-transform:capitalize}
+.iconbtn{position:relative;width:42px;height:42px;border:1px solid var(--line);background:var(--charcoal);border-radius:8px;color:var(--bone);display:grid;place-items:center;transition:.25s}
+.iconbtn:hover{border-color:var(--brass);color:var(--brass)}
+.iconbtn svg{width:19px;height:19px}
+.iconbtn .dot{position:absolute;top:8px;right:9px;width:8px;height:8px;background:var(--brass-bright);border-radius:50%;border:2px solid var(--charcoal)}
+.profile{display:flex;align-items:center;gap:.65rem;border:1px solid var(--line);background:var(--charcoal);border-radius:8px;padding:.4rem .7rem .4rem .45rem;transition:.25s}
+.profile:hover{border-color:var(--brass)}
+.profile .av{width:34px;height:34px;border-radius:50%;background:var(--brass);color:var(--black);display:grid;place-items:center;font-weight:600;font-size:.9rem;flex:none}
+.profile .nm{font-size:.82rem;line-height:1.1;text-align:left}
+.profile .nm small{display:block;color:#7a7065;font-size:.66rem;letter-spacing:.06em}
+@media(max-width:680px){.profile .nm,.tb-clock{display:none}}
+
+/* dropdowns */
+.dropdown{position:absolute;top:calc(100% + 10px);right:0;width:300px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.5);opacity:0;transform:translateY(-8px);pointer-events:none;transition:.25s;z-index:80;overflow:hidden}
+.dropdown.open{opacity:1;transform:none;pointer-events:auto}
+.dd-head{padding:1rem 1.1rem;border-bottom:1px solid var(--line);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+.dd-item{display:flex;gap:.8rem;padding:.9rem 1.1rem;border-bottom:1px solid var(--line-soft);transition:.2s}
+.dd-item:hover{background:rgba(176,141,73,.06)}
+.dd-item .ico{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;flex:none;border:1px solid var(--line)}
+.dd-item .ico svg{width:16px;height:16px;color:var(--brass)}
+.dd-item .tx{font-size:.84rem;line-height:1.3}
+.dd-item .tx small{display:block;color:#7a7065;font-size:.7rem;margin-top:1px}
+.dd-prof a{display:block;padding:.85rem 1.1rem;font-size:.86rem;color:var(--bone-dim);border-bottom:1px solid var(--line-soft);transition:.2s}
+.dd-prof a:hover{background:rgba(176,141,73,.06);color:var(--bone)}
+.dd-prof a:last-child{border-bottom:0;color:var(--red)}
+
+/* CONTENT */
+.content{padding:1.8rem 1.6rem 3rem;flex:1}
+.view{display:none;animation:fade .4s}
+.view.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.6rem;flex-wrap:wrap}
+.page-head h1{font-size:clamp(2rem,4vw,2.8rem)}
+.page-head .sub{color:var(--bone-dim);font-size:.92rem;margin-top:.2rem}
+.btn-gold{display:inline-flex;align-items:center;gap:.5rem;background:var(--brass);color:var(--black);border:1px solid var(--brass);padding:.7rem 1.2rem;border-radius:8px;font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;transition:.25s}
+.btn-gold:hover{background:var(--brass-bright)}
+.btn-gold svg{width:15px;height:15px}
+.btn-out{display:inline-flex;align-items:center;gap:.5rem;background:none;color:var(--bone);border:1px solid var(--line);padding:.7rem 1.2rem;border-radius:8px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;transition:.25s}
+.btn-out:hover{border-color:var(--brass);color:var(--brass)}
+.btn-out svg{width:15px;height:15px}
+
+/* STAT CARDS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.6rem}
+.stat{background:linear-gradient(160deg,var(--charcoal-2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:1.4rem 1.4rem}
+.stat .top{display:flex;align-items:center;justify-content:space-between}
+.stat .ico{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;color:var(--brass)}
+.stat .ico svg{width:20px;height:20px}
+.stat .trend{font-size:.72rem;letter-spacing:.04em;padding:.2rem .5rem;border-radius:20px}
+.stat .trend.up{color:var(--green);background:rgba(95,168,106,.12)}
+.stat .trend.flat{color:var(--bone-dim);background:rgba(201,192,178,.08)}
+.stat .num{font-family:var(--ff-display);font-size:2.6rem;font-weight:600;color:var(--bone);line-height:1;margin-top:1rem}
+.stat .lbl{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bone-dim);margin-top:.4rem}
+
+/* GRID two-col */
+.cols{display:grid;grid-template-columns:1.6fr 1fr;gap:1rem}
+.panel{background:linear-gradient(160deg,var(--charcoal-2),var(--panel));border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.4rem;border-bottom:1px solid var(--line)}
+.panel-head h3{font-size:1.4rem}
+.panel-head a{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
+.panel-body{padding:.6rem 1.4rem 1.2rem}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#8a7d6a;font-weight:500;padding:.9rem .6rem;border-bottom:1px solid var(--line)}
+.tbl td{padding:.95rem .6rem;border-bottom:1px solid var(--line-soft);font-size:.9rem;color:var(--bone)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr{transition:background .2s}
+.tbl tbody tr:hover{background:rgba(176,141,73,.05)}
+.tbl .who{display:flex;align-items:center;gap:.7rem}
+.tbl .who .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(150deg,var(--brass),#8a6d36);color:var(--black);display:grid;place-items:center;font-weight:600;font-size:.82rem;flex:none}
+.tbl .muted{color:var(--bone-dim)}
+.badge{display:inline-flex;align-items:center;gap:.4rem;font-size:.7rem;letter-spacing:.06em;padding:.32rem .7rem;border-radius:30px;text-transform:capitalize;white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%}
+.badge.gepland{color:var(--amber);background:rgba(201,165,94,.12)}.badge.gepland::before{background:var(--amber)}
+.badge.bevestigd{color:var(--green);background:rgba(95,168,106,.12)}.badge.bevestigd::before{background:var(--green)}
+.badge.afgerond{color:var(--blue);background:rgba(106,143,176,.14)}.badge.afgerond::before{background:var(--blue)}
+.badge.geannuleerd{color:var(--red);background:rgba(192,106,90,.12)}.badge.geannuleerd::before{background:var(--red)}
+.act{background:none;border:1px solid var(--line);border-radius:6px;color:var(--bone-dim);padding:.35rem .5rem;transition:.2s}
+.act:hover{border-color:var(--brass);color:var(--brass)}
+.act svg{width:15px;height:15px;display:block}
+.tbl-wrap{overflow-x:auto}
+
+/* mini list (today schedule) */
+.mini{display:flex;gap:.9rem;padding:.85rem 0;border-bottom:1px solid var(--line-soft)}
+.mini:last-child{border-bottom:0}
+.mini .time{font-family:var(--ff-display);font-size:1.15rem;color:var(--brass-bright);min-width:52px;font-variant-numeric:tabular-nums}
+.mini .info .nm{font-size:.9rem;font-weight:500}
+.mini .info .ds{font-size:.78rem;color:var(--bone-dim)}
+.mini .dur{margin-left:auto;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#8a7d6a;align-self:center}
+
+/* AGENDA timeline */
+.agenda-grid{display:grid;grid-template-columns:70px 1fr;gap:0}
+.ag-row{display:contents}
+.ag-time{padding:1rem .6rem;font-size:.8rem;color:#8a7d6a;border-top:1px solid var(--line-soft);text-align:right;font-variant-numeric:tabular-nums}
+.ag-slot{border-top:1px solid var(--line-soft);border-left:1px solid var(--line-soft);padding:.5rem;min-height:58px}
+.ag-appt{background:linear-gradient(135deg,rgba(176,141,73,.18),rgba(176,141,73,.06));border:1px solid var(--line);border-left:3px solid var(--brass);border-radius:8px;padding:.6rem .8rem;height:100%;cursor:pointer;transition:.2s}
+.ag-appt:hover{background:linear-gradient(135deg,rgba(176,141,73,.28),rgba(176,141,73,.1))}
+.ag-appt .nm{font-size:.86rem;font-weight:500}
+.ag-appt .ds{font-size:.74rem;color:var(--bone-dim)}
+
+/* analytics */
+.an-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:1rem;margin-bottom:1rem}
+.chart-bars{display:flex;align-items:flex-end;gap:.7rem;height:240px;padding-top:1rem}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:.6rem;height:100%;justify-content:flex-end}
+.bar{width:100%;max-width:46px;background:linear-gradient(180deg,var(--brass-bright),var(--brass));border-radius:6px 6px 0 0;transition:height 1s cubic-bezier(.2,.7,.2,1);position:relative}
+.bar:hover::after{content:attr(data-v);position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:.7rem;color:var(--brass-bright);white-space:nowrap}
+.bar-col .x{font-size:.7rem;color:#8a7d6a;letter-spacing:.04em}
+.donut-wrap{display:flex;align-items:center;gap:1.4rem}
+.donut{width:150px;height:150px;border-radius:50%;flex:none}
+.legend{display:flex;flex-direction:column;gap:.7rem;font-size:.82rem}
+.legend .li{display:flex;align-items:center;gap:.6rem}
+.legend .sw{width:12px;height:12px;border-radius:3px;flex:none}
+.legend .li .v{margin-left:auto;color:var(--bone-dim);font-variant-numeric:tabular-nums}
+.an-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.an-mini{border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem;background:var(--panel)}
+.an-mini .v{font-family:var(--ff-display);font-size:2rem;color:var(--bone)}
+.an-mini .l{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--bone-dim);margin-top:.2rem}
+.an-mini .delta{font-size:.74rem;margin-top:.5rem}
+.an-mini .delta.up{color:var(--green)}.an-mini .delta.down{color:var(--red)}
+
+/* settings */
+.set-card{background:linear-gradient(160deg,var(--charcoal-2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:1.4rem;margin-bottom:1rem}
+.set-card h3{font-size:1.4rem;margin-bottom:1rem}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line-soft)}
+.set-row:last-child{border-bottom:0}
+.set-row .lab{font-size:.9rem}.set-row .lab small{display:block;color:#8a7d6a;font-size:.76rem}
+.toggle{width:46px;height:26px;border-radius:20px;background:var(--charcoal);border:1px solid var(--line);position:relative;transition:.25s;flex:none}
+.toggle::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--bone-dim);transition:.25s}
+.toggle.on{background:rgba(176,141,73,.3);border-color:var(--brass)}
+.toggle.on::after{left:22px;background:var(--brass-bright)}
+
+/* search filter helper */
+.empty-row td{text-align:center;color:#8a7d6a;padding:2rem;font-style:italic}
+
+/* overlay for mobile sidebar */
+.sb-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.sb-overlay.show{opacity:1;pointer-events:auto}
+
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.an-grid{grid-template-columns:1fr}}
+@media(max-width:880px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:none}
+  .main{margin-left:0}
+  .hamb{display:flex}
+}
+@media(max-width:560px){.stats{grid-template-columns:1fr}.an-stats{grid-template-columns:1fr}.content{padding:1.2rem 1rem 3rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <img src="assets/logo.png" alt="Heerschap Barbier">
+      <div><span class="t">Heerschap</span><span class="s">Dashboard</span></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-section">Beheer</div>
+      <button class="sb-item active" data-view="overzicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>Overzicht</button>
+      <button class="sb-item" data-view="reserveringen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Reserveringen</button>
+      <button class="sb-item" data-view="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h.01M12 14h.01M16 14h.01"/></svg>Agenda</button>
+      <button class="sb-item" data-view="klanten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg>Klanten</button>
+      <button class="sb-item" data-view="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</button>
+      <div class="sb-section">Systeem</div>
+      <button class="sb-item" data-view="instellingen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-2.7 1.1V21a2 2 0 11-4 0v-.1A1.6 1.6 0 005 19.4l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.6 1.6 0 00-1.1-2.7H1a2 2 0 110-4h.1A1.6 1.6 0 002.6 5l-.1-.1a2 2 0 112.8-2.8l.1.1a1.6 1.6 0 001.8.3H9a1.6 1.6 0 001-1.5V1a2 2 0 114 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8V9a1.6 1.6 0 001.5 1H23a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg>Instellingen</button>
+    </nav>
+    <div class="sb-foot">
+      <button class="sb-quick" id="quickNew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Nieuwe afspraak</button>
+    </div>
+  </aside>
+  <div class="sb-overlay" id="sbOverlay"></div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <button class="hamb" id="hamb" aria-label="Menu"><span></span><span></span><span></span></button>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="search" id="globalSearch" placeholder="Zoek klanten, reserveringen..." autocomplete="off">
+      </div>
+      <div class="spacer"></div>
+      <div class="tb-clock"><div id="clockTime">--:--</div><div class="d" id="clockDate"></div></div>
+      <div style="position:relative">
+        <button class="iconbtn" id="bellBtn" aria-label="Meldingen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg><span class="dot"></span></button>
+        <div class="dropdown" id="bellDd">
+          <div class="dd-head">Meldingen</div>
+          <div class="dd-item"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14"/></svg></span><span class="tx">Nieuwe reservering — Daan Visser<small>Knippen & hot towel shave · 2 min geleden</small></span></div>
+          <div class="dd-item"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></span><span class="tx">Nieuwe klant — Sem Jansen<small>Vandaag · 11:00</small></span></div>
+          <div class="dd-item"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 6L6 18M6 6l12 12"/></svg></span><span class="tx">Afspraak geannuleerd — Stijn Meijer<small>Morgen · 11:00</small></span></div>
+        </div>
+      </div>
+      <div style="position:relative">
+        <button class="profile" id="profBtn">
+          <span class="av">S</span>
+          <span class="nm">Salim<small>Eigenaar</small></span>
+        </button>
+        <div class="dropdown dd-prof" id="profDd" style="width:200px">
+          <div class="dd-head">Account</div>
+          <a href="#">Mijn profiel</a>
+          <a href="#">Zaakinstellingen</a>
+          <a href="index.html">Terug naar website</a>
+          <a href="#">Uitloggen</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- ============ OVERZICHT ============ -->
+      <section class="view show" data-view="overzicht">
+        <div class="page-head">
+          <div><h1>Goedemorgen, Salim</h1><div class="sub" id="todayLine">Hier is wat er vandaag speelt.</div></div>
+          <div style="display:flex;gap:.6rem"><button class="btn-out" data-go="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/></svg>Dagoverzicht</button><button class="btn-gold" id="quickNew2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Nieuwe afspraak</button></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><span class="trend up">+3</span></div><div class="num">12</div><div class="lbl">Afspraken vandaag</div></div>
+          <div class="stat"><div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18M3 6h18M3 18h18"/></svg></span><span class="trend up">+8%</span></div><div class="num">48</div><div class="lbl">Deze week</div></div>
+          <div class="stat"><div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></span><span class="trend up">+5</span></div><div class="num">324</div><div class="lbl">Klanten</div></div>
+          <div class="stat"><div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span><span class="trend up">+12%</span></div><div class="num">&euro;2.485</div><div class="lbl">Omzet deze week</div></div>
+        </div>
+        <div class="cols">
+          <div class="panel">
+            <div class="panel-head"><h3>Komende reserveringen</h3><a href="#" data-go="reserveringen">Alles bekijken</a></div>
+            <div class="panel-body tbl-wrap">
+              <table class="tbl"><thead><tr><th>Klant</th><th>Dienst</th><th>Tijd</th><th>Status</th></tr></thead><tbody id="ovRes"></tbody></table>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Vandaag</h3><a href="#" data-go="agenda">Agenda</a></div>
+            <div class="panel-body" id="ovToday"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RESERVERINGEN ============ -->
+      <section class="view" data-view="reserveringen">
+        <div class="page-head"><div><h1>Reserveringen</h1><div class="sub">Beheer alle afspraken op één plek.</div></div><button class="btn-gold" id="quickNew3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Nieuwe afspraak</button></div>
+        <div class="panel"><div class="panel-body tbl-wrap" style="padding-top:1.2rem">
+          <table class="tbl"><thead><tr><th>Naam</th><th>Dienst</th><th>Datum</th><th>Tijd</th><th>Status</th><th>Acties</th></tr></thead><tbody id="resBody"></tbody></table>
+        </div></div>
+      </section>
+
+      <!-- ============ AGENDA ============ -->
+      <section class="view" data-view="agenda">
+        <div class="page-head"><div><h1>Agenda</h1><div class="sub">Donderdag 11 juni 2026 · Heerschap Barbier</div></div><button class="btn-gold" id="quickNew4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Nieuwe afspraak</button></div>
+        <div class="panel"><div class="panel-body" style="padding:1rem 1.4rem 1.4rem">
+          <div class="agenda-grid" id="agendaGrid"></div>
+        </div></div>
+      </section>
+
+      <!-- ============ KLANTEN ============ -->
+      <section class="view" data-view="klanten">
+        <div class="page-head"><div><h1>Klanten</h1><div class="sub">324 klanten in totaal.</div></div></div>
+        <div class="panel">
+          <div class="panel-head"><div class="search" style="max-width:320px;flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="position:absolute;left:.9rem;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--brass)"></svg><input type="search" id="klSearch" placeholder="Zoek op naam of e-mail..." autocomplete="off" style="width:100%;background:var(--charcoal);border:1px solid var(--line);color:var(--bone);font-size:.88rem;padding:.65rem .9rem .65rem 2.4rem;border-radius:8px;outline:none"></div></div>
+          <div class="panel-body tbl-wrap">
+            <table class="tbl"><thead><tr><th>Naam</th><th>Telefoon</th><th>E-mail</th><th>Bezoeken</th><th>Laatste afspraak</th></tr></thead><tbody id="klBody"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ANALYTICS ============ -->
+      <section class="view" data-view="analytics">
+        <div class="page-head"><div><h1>Analytics</h1><div class="sub">Inzicht in je zaak, afgelopen 6 maanden.</div></div></div>
+        <div class="an-grid">
+          <div class="panel"><div class="panel-head"><h3>Afspraken per maand</h3><span style="font-size:.74rem;color:var(--bone-dim)">2026</span></div>
+            <div class="panel-body"><div class="chart-bars" id="chartBars"></div></div>
+          </div>
+          <div class="panel"><div class="panel-head"><h3>Populairste diensten</h3></div>
+            <div class="panel-body"><div class="donut-wrap">
+              <svg class="donut" id="donut" viewBox="0 0 36 36"></svg>
+              <div class="legend" id="donutLegend"></div>
+            </div></div>
+          </div>
+        </div>
+        <div class="an-stats">
+          <div class="an-mini"><div class="v">187</div><div class="l">Afspraken deze maand</div><div class="delta up">▲ 8% t.o.v. vorige maand</div></div>
+          <div class="an-mini"><div class="v">Knippen & hot towel</div><div class="l">Populairste dienst</div><div class="delta up">▲ 23% van alle boekingen</div></div>
+          <div class="an-mini"><div class="v">42</div><div class="l">Nieuwe klanten</div><div class="delta up">▲ 5 deze week</div></div>
+          <div class="an-mini"><div class="v">68%</div><div class="l">Terugkerende klanten</div><div class="delta up">▲ 4% t.o.v. kwartaal</div></div>
+        </div>
+      </section>
+
+      <!-- ============ INSTELLINGEN ============ -->
+      <section class="view" data-view="instellingen">
+        <div class="page-head"><div><h1>Instellingen</h1><div class="sub">Beheer je zaak en voorkeuren.</div></div></div>
+        <div class="set-card"><h3>Zaakgegevens</h3>
+          <div class="set-row"><div class="lab">Naam<small>Heerschap, Haarsnijder & Barbier</small></div><button class="act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></div>
+          <div class="set-row"><div class="lab">Adres<small>Midstraat 56, 8501 AS Joure</small></div><button class="act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></div>
+          <div class="set-row"><div class="lab">Telefoon<small>0513 851 396</small></div><button class="act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></div>
+        </div>
+        <div class="set-card"><h3>Voorkeuren</h3>
+          <div class="set-row"><div class="lab">E-mailnotificaties<small>Ontvang een mail bij nieuwe reserveringen</small></div><button class="toggle on" data-toggle></button></div>
+          <div class="set-row"><div class="lab">SMS-herinneringen<small>Stuur klanten een herinnering 24u vooraf</small></div><button class="toggle on" data-toggle></button></div>
+          <div class="set-row"><div class="lab">Online boekingen<small>Klanten kunnen zelf afspraken maken</small></div><button class="toggle on" data-toggle></button></div>
+          <div class="set-row"><div class="lab">Zondag geopend<small>Toon zondag als beschikbare dag</small></div><button class="toggle" data-toggle></button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = {"reserveringen": [{"naam": "Daan Visser", "dienst": "Knippen & hot towel shave", "datum": "11 jun 2026", "tijd": "10:00", "status": "bevestigd"}, {"naam": "Lucas de Boer", "dienst": "Heren knippen", "datum": "11 jun 2026", "tijd": "10:30", "status": "bevestigd"}, {"naam": "Sem Jansen", "dienst": "Baardtrim-shave", "datum": "11 jun 2026", "tijd": "11:00", "status": "gepland"}, {"naam": "Bram Bakker", "dienst": "Knippen & baardtrim-shave", "datum": "11 jun 2026", "tijd": "11:30", "status": "bevestigd"}, {"naam": "Thijs Mulder", "dienst": "Traditional hot towel shave", "datum": "11 jun 2026", "tijd": "13:00", "status": "gepland"}, {"naam": "Jens van Dijk", "dienst": "Zijkanten / fade", "datum": "11 jun 2026", "tijd": "13:30", "status": "afgerond"}, {"naam": "Ruben Smit", "dienst": "Head-shave", "datum": "11 jun 2026", "tijd": "14:00", "status": "bevestigd"}, {"naam": "Finn de Vries", "dienst": "Heren knippen", "datum": "11 jun 2026", "tijd": "15:00", "status": "gepland"}, {"naam": "Tim Hendriks", "dienst": "Vader & zoon", "datum": "11 jun 2026", "tijd": "15:30", "status": "bevestigd"}, {"naam": "Noud Peters", "dienst": "Knippen & hot towel shave", "datum": "12 jun 2026", "tijd": "10:00", "status": "gepland"}, {"naam": "Stijn Meijer", "dienst": "Baardtrim-shave", "datum": "12 jun 2026", "tijd": "11:00", "status": "geannuleerd"}, {"naam": "Cas van Leeuwen", "dienst": "Heren knippen", "datum": "12 jun 2026", "tijd": "12:00", "status": "bevestigd"}], "klanten": [{"naam": "Daan Visser", "tel": "06 21458793", "email": "daan.visser@gmail.com", "bezoeken": 14, "laatste": "4 jun 2026"}, {"naam": "Lucas de Boer", "tel": "06 38172094", "email": "lucasdb@outlook.com", "bezoeken": 9, "laatste": "28 mei 2026"}, {"naam": "Sem Jansen", "tel": "06 11920385", "email": "sem.jansen@gmail.com", "bezoeken": 3, "laatste": "11 jun 2026"}, {"naam": "Bram Bakker", "tel": "06 49283017", "email": "bram@bakkerbouw.nl", "bezoeken": 21, "laatste": "30 mei 2026"}, {"naam": "Thijs Mulder", "tel": "06 28475610", "email": "thijsm@gmail.com", "bezoeken": 6, "laatste": "22 mei 2026"}, {"naam": "Jens van Dijk", "tel": "06 53819204", "email": "jens.vd@ziggo.nl", "bezoeken": 11, "laatste": "11 jun 2026"}, {"naam": "Ruben Smit", "tel": "06 18374659", "email": "rubensmit@gmail.com", "bezoeken": 2, "laatste": "18 apr 2026"}, {"naam": "Finn de Vries", "tel": "06 92047183", "email": "finn.devries@hotmail.com", "bezoeken": 7, "laatste": "6 jun 2026"}, {"naam": "Tim Hendriks", "tel": "06 30495172", "email": "tim.hendriks@gmail.com", "bezoeken": 18, "laatste": "1 jun 2026"}, {"naam": "Noud Peters", "tel": "06 47291038", "email": "noudp@gmail.com", "bezoeken": 4, "laatste": "15 mei 2026"}], "agenda": [{"tijd": "10:00", "naam": "Daan Visser", "dienst": "Knippen & hot towel shave", "duur": "60 min"}, {"tijd": "10:30", "naam": "Lucas de Boer", "dienst": "Heren knippen", "duur": "30 min"}, {"tijd": "11:00", "naam": "Sem Jansen", "dienst": "Baardtrim-shave", "duur": "15 min"}, {"tijd": "11:30", "naam": "Bram Bakker", "dienst": "Knippen & baardtrim-shave", "duur": "45 min"}, {"tijd": "13:00", "naam": "Thijs Mulder", "dienst": "Traditional hot towel shave", "duur": "30 min"}, {"tijd": "13:30", "naam": "Jens van Dijk", "dienst": "Zijkanten / fade", "duur": "30 min"}, {"tijd": "14:00", "naam": "Ruben Smit", "dienst": "Head-shave", "duur": "30 min"}, {"tijd": "15:00", "naam": "Finn de Vries", "dienst": "Heren knippen", "duur": "30 min"}, {"tijd": "15:30", "naam": "Tim Hendriks", "dienst": "Vader & zoon", "duur": "45 min"}]};
+
+/* ---- view switching ---- */
+const views=document.querySelectorAll(".view");
+const items=document.querySelectorAll(".sb-item");
+function show(view){
+  views.forEach(v=>v.classList.toggle("show",v.dataset.view===view));
+  items.forEach(i=>i.classList.toggle("active",i.dataset.view===view));
+  if(view==="analytics") drawAnalytics();
+  document.querySelector(".content").scrollTop=0;
+  closeSidebar();
+}
+items.forEach(i=>i.onclick=()=>show(i.dataset.view));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=e=>{e.preventDefault();show(b.dataset.go);});
+
+/* ---- initials helper ---- */
+const ini=n=>n.split(" ").filter(w=>w.length>2||/[A-Z]/.test(w[0])).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+
+/* ---- render reserveringen ---- */
+function badge(s){return `<span class="badge ${s}">${s}</span>`;}
+function rowRes(r){return `<tr><td><div class="who"><span class="av">${ini(r.naam)}</span>${r.naam}</div></td><td class="muted">${r.dienst}</td><td>${r.datum}</td><td>${r.tijd}</td><td>${badge(r.status)}</td><td><button class="act" title="Bekijken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>`;}
+let resFilter="";
+function renderRes(){
+  const q=resFilter.toLowerCase();
+  const list=DATA.reserveringen.filter(r=>!q||r.naam.toLowerCase().includes(q)||r.dienst.toLowerCase().includes(q)||r.status.includes(q));
+  document.getElementById("resBody").innerHTML=list.length?list.map(rowRes).join(""):`<tr class="empty-row"><td colspan="6">Geen reserveringen gevonden.</td></tr>`;
+}
+// overview: first 5
+document.getElementById("ovRes").innerHTML=DATA.reserveringen.slice(0,5).map(r=>`<tr><td><div class="who"><span class="av">${ini(r.naam)}</span>${r.naam}</div></td><td class="muted">${r.dienst}</td><td>${r.tijd}</td><td>${badge(r.status)}</td></tr>`).join("");
+
+/* ---- today mini schedule ---- */
+document.getElementById("ovToday").innerHTML=DATA.agenda.slice(0,6).map(a=>`<div class="mini"><span class="time">${a.tijd}</span><div class="info"><div class="nm">${a.naam}</div><div class="ds">${a.dienst}</div></div><span class="dur">${a.duur}</span></div>`).join("");
+
+/* ---- klanten ---- */
+function rowKl(k){return `<tr><td><div class="who"><span class="av">${ini(k.naam)}</span>${k.naam}</div></td><td class="muted">${k.tel}</td><td class="muted">${k.email}</td><td>${k.bezoeken}&times;</td><td class="muted">${k.laatste}</td></tr>`;}
+let klFilter="";
+function renderKl(){
+  const q=klFilter.toLowerCase();
+  const list=DATA.klanten.filter(k=>!q||k.naam.toLowerCase().includes(q)||k.email.toLowerCase().includes(q));
+  document.getElementById("klBody").innerHTML=list.length?list.map(rowKl).join(""):`<tr class="empty-row"><td colspan="5">Geen klanten gevonden.</td></tr>`;
+}
+document.getElementById("klSearch").addEventListener("input",e=>{klFilter=e.target.value;renderKl();});
+
+/* ---- global search ---- */
+document.getElementById("globalSearch").addEventListener("input",e=>{
+  const q=e.target.value; resFilter=q; klFilter=q; renderRes(); renderKl();
+  const active=document.querySelector(".view.show").dataset.view;
+  if(q && active!=="reserveringen" && active!=="klanten") show("reserveringen");
+});
+
+/* ---- agenda timeline ---- */
+function buildAgenda(){
+  const slots=[];
+  for(let h=9;h<=20;h++){slots.push(h+":00");if(h<20)slots.push(h+":30");}
+  const map={}; DATA.agenda.forEach(a=>map[a.tijd]=a);
+  document.getElementById("agendaGrid").innerHTML=slots.map(t=>{
+    const a=map[t];
+    return `<div class="ag-time">${t}</div><div class="ag-slot">${a?`<div class="ag-appt"><div class="nm">${a.naam}</div><div class="ds">${a.dienst} · ${a.duur}</div></div>`:""}</div>`;
+  }).join("");
+}
+
+/* ---- analytics ---- */
+let drawn=false;
+function drawAnalytics(){
+  if(drawn) return; drawn=true;
+  const bars=[["Jan",128],["Feb",142],["Mrt",156],["Apr",149],["Mei",171],["Jun",187]];
+  const max=200;
+  document.getElementById("chartBars").innerHTML=bars.map(([m,v])=>`<div class="bar-col"><div class="bar" data-v="${v}" style="height:0"></div><span class="x">${m}</span></div>`).join("");
+  requestAnimationFrame(()=>{document.querySelectorAll("#chartBars .bar").forEach((b,i)=>{b.style.height=(bars[i][1]/max*100)+"%";});});
+  // donut
+  const seg=[["Heren knippen",38,"#c9a55e"],["Knippen & hot towel",23,"#b08d49"],["Baard & scheren",21,"#8a6d36"],["Overig",18,"#5a4a28"]];
+  let off=25,grad=[];
+  const donut=document.getElementById("donut");
+  let circles="";
+  seg.forEach(([n,p,c])=>{
+    circles+=`<circle cx="18" cy="18" r="15.9" fill="none" stroke="${c}" stroke-width="3.6" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${off}" transform="rotate(-90 18 18)"/>`;
+    off-=p;
+  });
+  donut.innerHTML=circles+`<text x="18" y="17" text-anchor="middle" fill="#f2ece0" font-size="5" font-family="Cormorant Garamond">187</text><text x="18" y="22" text-anchor="middle" fill="#8a7d6a" font-size="2.4">deze maand</text>`;
+  document.getElementById("donutLegend").innerHTML=seg.map(([n,p,c])=>`<div class="li"><span class="sw" style="background:${c}"></span>${n}<span class="v">${p}%</span></div>`).join("");
+}
+
+/* ---- live clock ---- */
+function tick(){
+  const now=new Date();
+  document.getElementById("clockTime").textContent=now.toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"});
+  document.getElementById("clockDate").textContent=now.toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long"});
+}
+tick(); setInterval(tick,30000);
+
+/* ---- dropdowns ---- */
+function setupDd(btn,dd){
+  btn.addEventListener("click",e=>{e.stopPropagation();const open=dd.classList.contains("open");document.querySelectorAll(".dropdown").forEach(d=>d.classList.remove("open"));dd.classList.toggle("open",!open);});
+}
+setupDd(document.getElementById("bellBtn"),document.getElementById("bellDd"));
+setupDd(document.getElementById("profBtn"),document.getElementById("profDd"));
+document.addEventListener("click",()=>document.querySelectorAll(".dropdown").forEach(d=>d.classList.remove("open")));
+
+/* ---- toggles ---- */
+document.querySelectorAll("[data-toggle]").forEach(t=>t.onclick=()=>t.classList.toggle("on"));
+
+/* ---- quick new (demo) ---- */
+function quickNew(){alert("Nieuwe afspraak — in de live versie opent hier de boekingsmodule.");}
+["quickNew","quickNew2","quickNew3","quickNew4"].forEach(id=>{const el=document.getElementById(id);if(el)el.onclick=quickNew;});
+
+/* ---- sidebar mobile ---- */
+const sb=document.getElementById("sidebar"),sbo=document.getElementById("sbOverlay");
+function openSidebar(){sb.classList.add("open");sbo.classList.add("show");document.body.classList.add("no-scroll");}
+function closeSidebar(){sb.classList.remove("open");sbo.classList.remove("show");document.body.classList.remove("no-scroll");}
+document.getElementById("hamb").onclick=openSidebar;
+sbo.onclick=closeSidebar;
+
+/* init */
+renderRes(); renderKl(); buildAgenda();
+</script>
+</body>
+</html>
